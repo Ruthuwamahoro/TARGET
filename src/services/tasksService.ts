@@ -1,0 +1,40 @@
+import tasksModel from "../models/tasks.js"
+import type { ITask } from "../utils/tasks.js";
+export const createTask = async (title: string, description: string) => {
+    try{
+        const newTask = await tasksModel.create({title,description})
+        return newTask;
+    } catch(error){
+        console.log('Error creating task', error);
+        throw error;
+    }
+}
+
+export const getAllTasksService = async () => {
+    try{
+        const tasks = await tasksModel.find();
+        return tasks;
+    } catch(error){
+        console.log('Error getting tasks', error);
+        throw error;
+    }
+}
+
+export const getTaskByIdService = async (id: string) => {
+    try{
+        const task = await tasksModel.findById(id);
+        if(!task){
+            throw new Error('Task not found');
+        }
+        return task;
+    } catch(error){
+        console.log('Error getting task by id', error);
+        throw error;
+    }
+}
+
+// export const updateTask = async (id: string, data: Partial<ITask>) => {
+//     try{
+
+//     }
+// }
