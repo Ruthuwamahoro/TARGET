@@ -33,8 +33,36 @@ export const getTaskByIdService = async (id: string) => {
     }
 }
 
-// export const updateTask = async (id: string, data: Partial<ITask>) => {
-//     try{
 
-//     }
-// }
+export const updateTask = async (id: string, data: Partial<ITask>) => {
+    try{
+        const dataValue = await tasksModel.findByIdAndUpdate(
+            id,
+            {$set: data},
+            {
+                new: true,
+                runValidators: true
+            }
+        )
+        if(!dataValue){
+            throw new Error("Task not found")
+        }
+
+    } catch(error){
+        throw error;
+    }
+}
+export const deleteTask = async (id: string) => {
+    try {
+        const deletedTask = await tasksModel.findByIdAndDelete(id);
+
+        if (!deletedTask) {
+            throw new Error("Task not found");
+        }
+
+        return deletedTask;
+
+    } catch (error) {
+        throw error;
+    }
+};
