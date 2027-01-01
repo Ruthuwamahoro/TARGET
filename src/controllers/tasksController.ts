@@ -38,22 +38,22 @@ export const getTaskById = async (req: Request, res: Response) => {
     }
 }
 
-export const updateTaskController = async(req: Request, res: Response) => {
-    try {
-        const {id} = req.params;
-        const data = await req.body
-        const updatedTask = await updateTask(id,data);
-        return res.status(200).json({
-            success: true,
-            message: "Task updated successfully",
-            data: updated
-        })
+// export const updateTaskController = async(req: Request, res: Response) => {
+//     try {
+//         const {id} = req.params;
+//         const data = await req.body
+//         const updatedTask = await updateTask(id,data);
+//         return res.status(200).json({
+//             success: true,
+//             message: "Task updated successfully",
+//             data: updated
+//         })
         
-    } catch (error) {
+//     } catch (error) {
         
-    }
+//     }
 
-}
+// }
 
 // export const updateTask = async (req: Request, res: Response) => {
 //     try{
